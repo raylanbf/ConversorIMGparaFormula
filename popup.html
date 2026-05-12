@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Fórmula</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Conversor de Fórmula</h1>
+
+    <p class="instrucao">
+      Clique com o <strong>botão direito</strong> em uma imagem de fórmula e escolha
+      <strong>"Converter fórmula"</strong>. O LaTeX é copiado automaticamente para colar no Canvas.
+    </p>
+
+    <!-- Estado: chave ainda não configurada -->
+    <div id="estado-sem-chave">
+      <div class="field">
+        <label for="apiKey">Chave da API OpenRouter</label>
+        <input type="password" id="apiKey" placeholder="sk-or-v1-..." autocomplete="off" spellcheck="false">
+      </div>
+      <button id="salvar" class="btn-primary" type="button">Salvar chave</button>
+    </div>
+
+    <!-- Estado: chave já configurada -->
+    <div id="estado-com-chave" class="hidden">
+      <div class="chave-salva">
+        <span class="check-icon" aria-hidden="true">✓</span>
+        <div>
+          <div class="chave-titulo">Chave configurada</div>
+          <div class="chave-sub">A chave está salva e não pode ser visualizada.</div>
+        </div>
+      </div>
+      <button id="trocar" class="btn-secondary" type="button">Trocar chave</button>
+    </div>
+
+    <div id="status" class="status" aria-live="polite"></div>
+
+    <div class="dica">
+      <strong>Como colar no Canvas:</strong><br>
+      No editor de texto, clique em <em>Inserir &gt; Equação</em>, escolha o modo LaTeX e cole a fórmula.<br><br>
+      <strong>Modelo:</strong> openai/gpt-4o via OpenRouter.
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

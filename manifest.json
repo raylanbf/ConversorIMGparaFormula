@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Conversor de Fórmula",
+  "version": "1.0.0",
+  "description": "Converte imagens de fórmulas matemáticas para LaTeX e texto acessível para leitores de tela",
+  "permissions": [
+    "contextMenus",
+    "storage",
+    "clipboardWrite",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://openrouter.ai/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"]
+    }
+  ]
+}
